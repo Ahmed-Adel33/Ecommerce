@@ -1,0 +1,61 @@
+<h1 class="text-5xl text-main">Register now:</h1>
+<div class="w-8/12 mx-auto shadow p-5 bg-gray-300 mt-5 rounded">
+    @if(message!==null){
+    <h2 class="error">{{message}}</h2>
+
+    }
+<form [formGroup]="registerForm" (ngSubmit)="register(registerForm)">
+    <label class="mt-5">name:</label>
+    <input formControlName="name" type="text" class="form-control">
+@if (registerForm.get('name')?.touched&&registerForm.get('name')?.hasError('required')) {
+    <p class="error">user name is requrid</p>
+}
+@if (registerForm.get('name')?.touched&&registerForm.get('name')?.hasError('minlength')) {
+    <p class="error">minlength  is requrid</p>
+}
+@if (registerForm.get('name')?.touched&&registerForm.get('name')?.hasError('maxlength')) {
+    <p class="error">minlength  is requrid</p>
+}
+    <label class="mt-5">email:</label>
+    <input formControlName="email" type="email" class="form-control">
+@if (registerForm.get('email')?.touched&&registerForm.get('email')?.hasError('required')) {
+    <p class="error">email  is requrid</p>
+}
+    <label class="mt-5">password:</label>
+    <input formControlName="password" type="password" class="form-control">
+@if (registerForm.get('password')?.touched&&registerForm.get('password')?.hasError('required')) {
+    <p class="error">password  is requrid</p>
+}
+@if (registerForm.get('password')?.touched&&registerForm.get('password')?.hasError('minlength')) {
+    <p class="error">password  is requrid</p>
+}
+    <label class="mt-5">repassword:</label>
+    <input formControlName="rePassword" type="password" class="form-control">
+
+    @if (registerForm.get('password')?.touched&&registerForm.get('password')?.hasError('required')) {
+    <p class="error">password  is requrid</p>
+}
+@if (registerForm.get('rePassword')?.touched&&registerForm.get('rePassword')?.hasError('minlength')) {
+    <p class="error">rePassword  is requrid</p>
+}
+    <label class="mt-5">phone:</label>
+    <input formControlName="phone" type="text" class="form-control">
+@if (registerForm.get('phone')?.touched && registerForm.get('phone')?.hasError('required')) {
+  <p class="error mt-2">Phone is required</p>
+}
+@else if (registerForm.get('phone')?.touched && registerForm.get('phone')?.hasError('pattern')) {
+  <p class="error mt-2">Phone number is invalid</p>
+}
+@if(loading){
+    <button  class="rounded-xl px-3 py-2 bg-main">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+    </button>
+
+}@else{
+ <button  class="rounded-xl px-3 py-2 bg-main">
+    register
+    </button>
+}
+
+</form>
+</div>

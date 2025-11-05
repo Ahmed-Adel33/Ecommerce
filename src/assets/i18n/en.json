@@ -1,0 +1,10 @@
+{
+    "navbar":{
+        "home":"Home",
+        "cart":"Cart",
+        "products":"Products",
+        "brands":"Brands",
+        "categories":"Categories"
+
+    }
+}

@@ -1,0 +1,26 @@
+<app-category-slider [Categories]="allcategories"></app-category-slider>
+
+<div class="flex flex-col md:flex-row flex-wrap justify-center mt-5">
+
+<input [(ngModel)]="term" type="text" class="w-75 form-control m-auto my-5" >
+    
+@for (p of allproducts|search:term; track $index) {
+
+<div class="product md:w-2/12 w-full p-4 text-center">
+
+<img [src]="p.imageCover" class="w-full" [routerLink]="['/productDetails',p._id]">
+<h5>{{p.category.name}}</h5>
+<h4>{{p.title|onsale}}</h4>
+<div class="flex justify-between">
+
+<span>{{p.price|currency:'EGP'}}</span>
+<span>{{p.ratingsAverage}}</span>
+<i class="fa-solid fa-star rating-color"></i>
+</div>
+<button routerLink="/cart" (click)="addToCart(p._id)" class=" bg-main p-3 mt-3 rounded btn">add to cart</button>
+</div>
+
+}@empty {
+    <app-loader></app-loader>
+}
+</div>

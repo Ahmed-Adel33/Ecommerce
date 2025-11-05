@@ -1,0 +1,36 @@
+
+<h1 class="text-5xl text-main">Login now:</h1>
+<div class="w-8/12 mx-auto shadow p-5 bg-gray-300 mt-5 rounded">
+    @if(message!==null){
+    <h2 class="error">{{message}}</h2>
+
+    }
+<form  [formGroup]="loginForm" (ngSubmit)="onSubmit(loginForm)">
+     <label class="mt-5">email:</label>
+    <input formControlName="email" type="email" class="form-control">
+@if (loginForm.get('email')?.touched&&loginForm.get('email')?.hasError('required')) {
+    <p class="error">email  is requrid</p>
+}
+    <label class="mt-5">password:</label>
+    <input formControlName="password" type="password" class="form-control">
+@if (loginForm.get('password')?.touched&&loginForm.get('password')?.hasError('required')) {
+    <p class="error">password  is requrid</p>
+}
+@if (loginForm.get('password')?.touched&&loginForm.get('password')?.hasError('minlength')) {
+    <p class="error">password  is requrid</p>
+}
+
+@if(loading){
+    <button  class="rounded-xl px-3 py-2 bg-main">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+    </button>
+
+}@else{
+   <div class="flex justify-between items-center">
+     <a routerLink="/forget">ForgetPassword</a>
+ <button  class="rounded-xl px-3 py-2 bg-main">
+    login
+    </button>
+   </div>
+}
+</form>

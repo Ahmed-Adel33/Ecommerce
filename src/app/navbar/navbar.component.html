@@ -1,0 +1,137 @@
+<!-- <nav class="bg-zinc-200">
+  <div class="container mx-auto md:flex justify-between p-3 items-center">
+    <ul class=" md:flex space-y-3 md:space-x-3 items-center">
+      <li><img src="../../assets/images/freshcart-logo.svg" alt=""></li>
+      @if (showLinks) {
+
+      <li><a routerLink="home" routerLinkActive="bg-main">{{'navbar.home'|translate}}</a></li>
+      <li><a routerLink="cart" routerLinkActive="bg-main"> {{'navbar.cart'|translate}}</a></li>
+      <li><a routerLink="products" routerLinkActive="bg-main">{{'navbar.products'|translate}}</a></li>
+      <li><a routerLink="brands" routerLinkActive="bg-main">{{'navbar.brands'|translate}}</a></li>
+      <li><a routerLink="categories" routerLinkActive="bg-main">{{'navbar.categories'|translate}}</a></li>
+            }
+
+    </ul>
+
+    <ul class="flex space-x-3 items-center">
+            @if (showLinks) {
+
+       <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle"  role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {{'navbar.lang'|translate}}
+          </a>
+          <ul class="dropdown-menu">
+            <li (click)="change('en')"><a class="dropdown-item">EN</a></li>
+             <li (click)="change('ar')"><a class="dropdown-item">AR</a></li>
+
+          </ul>
+        </li> 
+
+      
+      <li><i class="fa-brands fa-facebook-f"></i></li>
+      <li><i class="fa-brands fa-youtube"></i></li>
+      <li><i class="fa-brands fa-twitter"></i></li>
+      <li><i class="fa-brands fa-tiktok"></i></li>
+      <li><i class="fa-brands fa-instagram"></i></li>
+      }
+      @if (!showLinks) {
+ <li>
+              <a routerLink="register">Register</a>
+            </li>
+             <li>
+              <a routerLink="login">Login</a>
+            </li>
+      }
+           
+            @if (showLinks) {
+                    <li>
+                      <i class="fa-solid fa-user"></i>
+                      {{loggedUserName}}
+                    </li>
+
+      <li (click)="signout()">signOut</li>
+
+            }
+    </ul>
+  </div>
+</nav> -->
+
+
+@if(showLinks){
+
+
+
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a href="#" class="flex items-center group">
+          <div class="bg-blue-600 group-hover:bg-blue-700 p-2 rounded-lg transition-colors duration-300">
+            <i class="fas fa-cube text-white text-xl"></i>
+          </div>
+          <span class="ml-3 text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">Ecommerce</span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-1">
+        <a routerLink="home" class="nav-link text-gray-700 hover:text-blue-600 px-4 py-2 flex items-center rounded-lg hover:bg-blue-50 transition-colors duration-200">
+          <i class="fas fa-home mr-2"></i> {{'navbar.home'|translate}}
+        </a>
+
+        <a routerLink="cart" class="nav-link text-gray-700 hover:text-blue-600 px-4 py-2 flex items-center rounded-lg hover:bg-blue-50 transition-colors duration-200">
+          <i class="fas fa-briefcase mr-2"></i> {{'navbar.cart'|translate}}
+        </a>
+
+        <a routerLink="products" class="nav-link text-gray-700 hover:text-blue-600 px-4 py-2 flex items-center rounded-lg hover:bg-blue-50 transition-colors duration-200">
+          <i class="fas fa-building mr-2"></i> {{'navbar.products'|translate}}
+        </a>
+        <a routerLink="brands" class="nav-link text-gray-700 hover:text-blue-600 px-4 py-2 flex items-center rounded-lg hover:bg-blue-50 transition-colors duration-200">
+          <i class="fas fa-building mr-2"></i> {{'navbar.brands'|translate}}
+        </a>
+        <a routerLink="categories" class="nav-link text-gray-700 hover:text-blue-600 px-4 py-2 flex items-center rounded-lg hover:bg-blue-50 transition-colors duration-200">
+          <i class="fas fa-building mr-2"></i> {{'navbar.categories'|translate}}
+        </a>
+
+        
+      </div>
+
+      <!-- Right Section -->
+      <div class="flex items-center space-x-3">
+    
+      <button (click)="changeLang('en')" class="px-3 py-1 bg-gray-200 rounded">EN</button>
+      <button (click)="changeLang('ar')" class="px-3 py-1 bg-gray-200 rounded">AR</button>
+
+        <!-- Profile Dropdown -->
+        <div class="relative">
+          
+          <button class="flex items-center space-x-2 focus:outline-none group" (click)="toggleDropdown('profile')">
+           
+            <div class="hidden lg:flex flex-col items-start">
+              <span class="text-sm font-medium text-gray-700 group-hover:text-blue-600 transition-colors duration-200">{{ loggedUserName }}</span>
+            </div>
+            <i class="fas fa-chevron-down text-xs text-gray-500 hidden lg:inline transition-transform duration-200 group-hover:text-blue-600"></i>
+          </button>
+
+          <div *ngIf="dropdownOpen['profile']" class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl py-1 z-50 border border-gray-100">
+           
+          
+            <a (click)="signout()" class="px-4 py-2 flex items-center text-gray-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer">
+              <i class="fas fa-sign-out-alt text-gray-400 mr-3 w-5 text-center"></i> Sign Out
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden p-2 text-gray-600 hover:text-blue-600 rounded-lg hover:bg-gray-100 transition-colors duration-200" (click)="toggleMobileMenu()">
+          <i class="fas" [ngClass]="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+</nav>
+}

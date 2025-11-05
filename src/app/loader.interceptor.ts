@@ -1,0 +1,17 @@
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { finalize } from 'rxjs';
+
+export const loaderInterceptor: HttpInterceptorFn = (req, next) => {
+  let spinner=inject(NgxSpinnerService)
+
+  if(req.url.includes('cart')){
+    spinner.show('atom')
+  }else if(req.url.includes('products'))
+  spinner.show('atom');
+  return next(req).pipe(finalize(()=>{
+    spinner.hide('atom')}
+  ));
+  // res finsish
+};

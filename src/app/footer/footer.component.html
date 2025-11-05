@@ -1,0 +1,66 @@
+<footer class="px-3 pt-4 lg:px-9 border-t-2 mt-4 bg-gray-50">
+  <div class="grid gap-10 row-gap-6 mb-8 sm:grid-cols-2 lg:grid-cols-4">
+
+    <!-- الشعار -->
+    <div class="sm:col-span-2">
+      <div class="inline-flex items-center cursor-pointer">
+        <img src="https://mcqmate.com/public/images/logos/60x60.png" alt="logo" class="h-8 w-8">
+        <span class="ml-2 text-xl font-bold tracking-wide text-gray-800"> </span>
+      </div>
+      <div class="mt-6 lg:max-w-xl">
+        <p class="text-sm text-gray-800">
+          منصتنا التعليمية توفر لك أفضل الدورات لتطوير مهاراتك في جميع المجالات.
+        </p>
+      </div>
+    </div>
+
+    <!-- الكورسات -->
+    <div class="flex flex-col gap-2 text-sm">
+      <p class="text-base font-bold tracking-wide text-gray-900">Popular Courses</p>
+      <span>UPSC - Union Public Service Commission</span>
+      <span>General Knowledge</span>
+      <span>MBA</span>
+
+      <p class="text-base font-bold tracking-wide text-gray-900 mt-3">Popular Topics</p>
+      <span>Human Resource Management</span>
+      <span>Operations Management</span>
+      <span>Marketing Management</span>
+    </div>
+
+    <!-- روابط وأيقونات -->
+    <div>
+      <p class="text-base font-bold tracking-wide text-gray-900">COMPANY IS ALSO AVAILABLE ON</p>
+      <div class="flex items-center gap-2 px-2 mt-2">
+        <div (click)="openPlayStore()" class="cursor-pointer">
+          <img src="https://mcqmate.com/public/images/icons/playstore.svg" alt="Playstore Button" class="h-10">
+        </div>
+        <div (click)="openYouTube()" class="cursor-pointer">
+          <img src="https://mcqmate.com/public/images/icons/youtube.svg" alt="Youtube Button" class="h-10">
+        </div>
+      </div>
+
+      <p class="text-base font-bold tracking-wide text-gray-900 mt-4">Contacts</p>
+      <div class="flex">
+        <p class="mr-1 text-gray-800">Email:</p>
+        <span class="text-blue-600 cursor-pointer" title="send email">ahmed920adel&#64;gmail.com</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="flex flex-col-reverse justify-between pt-5 pb-10 border-t lg:flex-row">
+    <p class="text-sm text-gray-600">© Copyright 2025 by Ahmed Adel. All rights reserved.</p>
+    <ul class="flex flex-col mb-3 space-y-2 lg:mb-0 sm:space-y-0 sm:space-x-5 sm:flex-row">
+      <li>
+        <span class="text-sm text-gray-600 transition-colors duration-300 hover:text-blue-500 cursor-pointer">
+          Privacy &amp; Cookies Policy
+        </span>
+      </li>
+      <li>
+        <span class="text-sm text-gray-600 transition-colors duration-300 hover:text-blue-500 cursor-pointer">
+          Disclaimer
+        </span>
+      </li>
+    </ul>
+  </div>
+</footer>
